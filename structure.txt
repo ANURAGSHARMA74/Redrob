@@ -1,0 +1,17 @@
+redrob-ranker/
+├── README.md                      # Setup & reproduction instructions
+├── requirements.txt               # Dependencies
+├── submission_metadata.yaml       # From template
+├── rank.py                        # Main entry point
+├── app.py                         # Streamlit sandbox app
+├── Dockerfile                     # Container config
+├── src/
+│   ├── honeypot_detector.py       # Honeypot detection logic
+│   ├── jd_requirements.py         # JD parsed into structured requirements
+│   ├── reasoning.py               # Generates reasoning
+│   └── scorers/
+│       ├── behavioral_signals.py  
+│       ├── experience_fit.py      
+│       ├── location_logistics.py  
+│       ├── role_fit.py            
+│       └── skills_match.py        

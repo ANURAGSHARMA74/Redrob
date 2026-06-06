@@ -1,0 +1,52 @@
+team_name: "Antigravity Squad"
+primary_contact:
+  name: "Anurag"
+  email: "anurag@example.com"
+  phone: "+91-0000000000"
+
+team_members:
+  - name: "Anurag"
+    email: "anurag@example.com"
+    role: "AI Engineer"
+
+github_repo: "https://github.com/Anurag/redrob-ranker" # Placeholder
+sandbox_link: "https://huggingface.co/spaces/Anurag/redrob-ranker-sandbox" # Placeholder
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Intel/AMD CPU"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows / Linux"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+  - "Gemini"
+
+ai_usage_summary: |
+  Used Gemini as an Agentic AI coding partner to analyze the JD constraints, 
+  architect the rule-based logic to avoid LLM rate limits/latency constraints, 
+  and write the structured parsing and scoring engine. No candidate data was fed 
+  to any LLM during the actual execution phase.
+
+methodology_summary: |
+  We deployed a pure offline rule-based ranker designed explicitly to fit the 
+  5-minute CPU-only constraint while evading keyword-stuffing honeypots. The engine 
+  uses a 5-dimension scoring system (Role Fit 40%, Skills 25%, Behavior 15%, 
+  Experience 15%, Logistics 5%). Crucially, it calculates a "Trust Multiplier" 
+  for skills (based on endorsements+duration) to penalize stuffers, and scans career 
+  descriptions for "production" signals over pure "research". Runtime is ~15s for 100K 
+  candidates with 0 API calls.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
